@@ -1,8 +1,10 @@
 import argparse
 from argparse import ArgumentError
 
+import pandas as pd
+
 import config
-from exercises import ex1
+from exercises import ex1, ex2
 
 
 def initialize_arguments() -> argparse.Namespace:
@@ -24,20 +26,46 @@ def initialize_arguments() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def exercise_1() -> None:
+def exercise_1() -> pd.DataFrame:
     """
     Función que ejecuta todos los elementos del ejercicio 1.
+    :return: La tabla de datos cargada.
     """
+    print("\n\n---- EJERCICIO 1----")
     loaded_data = ex1.load_and_eda("data/LaLiga_Matches.csv")
     figure = ex1.plot_home_away_goals(loaded_data)
     figure.savefig(
         f"img/grafica_ex1_{config.nom_alumne}_{config.date_time}.png")
+    return loaded_data
+
+
+def exercise_2(data: pd.DataFrame) -> None:
+    """
+    Función que ejecuta todos los elementos del ejercicio 2.
+    :param data: Los datos cargados en el ejercicio 1.
+    """
+    matches_team_total = ex2.total_matches(data)
+    # Mostramos en consola los primeros 10 registros
+    print("\n\n---- EJERCICIO 2----")
+    print("Primeros 10 resultados:")
+    print(matches_team_total.head(10).to_string())
+    # Encontramos el máximo de partidos jugados y filtramos la tabla para
+    # mostrar solo aquellas filas cuyo valor coincide exactamente
+    max_matches = matches_team_total["Count"].max()
+    print("\n\nEquipos que han estado siempre en Primera División:")
+    print(matches_team_total[matches_team_total["Count"] == max_matches]
+          .to_string())
+
+    # Generamos y guardamos el gráfico
+    figure = ex2.plot_matches_team_total(matches_team_total)
+    figure.savefig(
+        f"img/grafica_ex2_{config.nom_alumne}_{config.date_time}.png")
 
 
 if __name__ == "__main__":
     args = initialize_arguments()
 
-    exercise_functions = [exercise_1]
+    exercise_functions = [exercise_1, exercise_2]
     # Tomamos los n primeros ejercicios, determinando n en base a la entrada
     # del usuario (si es que se especifica)
     max_index = len(exercise_functions)
@@ -49,7 +77,8 @@ if __name__ == "__main__":
                 "mayor que 0")
         max_index = min(max_index, args.exercise)
 
-    functions_to_run = exercise_functions[:max_index]
+    starting_data = exercise_1()
+    functions_to_run = exercise_functions[1:max_index]
 
     for function in functions_to_run:
-        function()
+        function(data=starting_data)
