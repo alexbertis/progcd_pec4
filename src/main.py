@@ -4,7 +4,7 @@ from argparse import ArgumentError
 import pandas as pd
 
 import config
-from exercises import ex1, ex2, ex3, ex4
+from exercises import ex1, ex2, ex3, ex4, ex5
 
 
 def initialize_arguments() -> argparse.Namespace:
@@ -101,10 +101,31 @@ def exercise_4(data: pd.DataFrame) -> None:
         f"img/grafica_ex4_{config.nom_alumne}_{config.date_time}.png")
 
 
+def exercise_5(data: pd.DataFrame) -> None:
+    """
+    Función que ejecuta todos los elementos del ejercicio 5.
+    :param data: Los datos cargados en el ejercicio 1.
+    """
+    matches_points = ex5.add_points(data)
+    # Mostramos en consola los primeros 10 registros
+    print("\n\n---- EJERCICIO 5----")
+    print("Adición de points_home y points_away - Primeros 10 resultados:")
+    print(matches_points.head(10).to_string())
+
+    total_points_per_team = ex5.fun_total_points(matches_points)
+    print("\n\nPuntos totales por equipo - Primeros 10 resultados:")
+    print(total_points_per_team.head(10).to_string())
+
+    winner = ex5.alltime_winner(total_points_per_team)
+    print("\n\nGanador de la liga histórica:")
+    print(winner)
+
+
 if __name__ == "__main__":
     args = initialize_arguments()
 
-    exercise_functions = [exercise_1, exercise_2, exercise_3, exercise_4]
+    exercise_functions = [exercise_1, exercise_2, exercise_3, exercise_4,
+                          exercise_5]
     # Tomamos los n primeros ejercicios, determinando n en base a la entrada
     # del usuario (si es que se especifica)
     max_index = len(exercise_functions)
