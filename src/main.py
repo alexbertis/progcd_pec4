@@ -4,7 +4,7 @@ from argparse import ArgumentError
 import pandas as pd
 
 import config
-from exercises import ex1, ex2, ex3, ex4, ex5
+from exercises import ex1, ex2, ex3, ex4, ex5, ex6
 
 
 def initialize_arguments() -> argparse.Namespace:
@@ -112,6 +112,7 @@ def exercise_5(data: pd.DataFrame) -> None:
     print("Adición de points_home y points_away - Primeros 10 resultados:")
     print(matches_points.head(10).to_string())
 
+    global total_points_per_team
     total_points_per_team = ex5.fun_total_points(matches_points)
     print("\n\nPuntos totales por equipo - Primeros 10 resultados:")
     print(total_points_per_team.head(10).to_string())
@@ -121,11 +122,39 @@ def exercise_5(data: pd.DataFrame) -> None:
     print(winner)
 
 
+def exercise_6(data: pd.DataFrame) -> None:
+    """
+    Función que ejecuta todos los elementos del ejercicio 6. Necesita que el
+    ejercicio 5 se haya ejecutado.
+    :param data: Los datos cargados en el ejercicio 1.
+    """
+    matches_points = ex6.fun_total_goals(data)
+    print("\n\n---- EJERCICIO 6----")
+    print("Goles totales:")
+    print("Local:", matches_points[0], "- Visitante:", matches_points[1],
+          "- Total:", matches_points[2])
+
+    home_goals, away_goals, total_goals = ex6.fun_total_goals_by_team(data)
+    print("\n\nGoles totales por equipo (total) - Primeros "
+          "10 resultados:")
+    print(total_goals.head(10).to_string())
+
+    summary_1996_2025 = ex6.fun_summary_1996_2025(total_points_per_team,
+                                                  home_goals, away_goals,
+                                                  total_goals)
+    print("\n\nPuntos totales por equipo - Primeros 10 resultados:")
+    print(summary_1996_2025.head(10).to_string())
+
+    podium_figure = ex6.podium(summary_1996_2025)
+    podium_figure.savefig(
+        f"img/grafica_ex6_{config.nom_alumne}_{config.date_time}.png")
+
+
 if __name__ == "__main__":
     args = initialize_arguments()
 
     exercise_functions = [exercise_1, exercise_2, exercise_3, exercise_4,
-                          exercise_5]
+                          exercise_5, exercise_6]
     # Tomamos los n primeros ejercicios, determinando n en base a la entrada
     # del usuario (si es que se especifica)
     max_index = len(exercise_functions)
