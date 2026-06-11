@@ -4,7 +4,7 @@ from argparse import ArgumentError
 import pandas as pd
 
 import config
-from exercises import ex1, ex2
+from exercises import ex1, ex2, ex3
 
 
 def initialize_arguments() -> argparse.Namespace:
@@ -62,10 +62,29 @@ def exercise_2(data: pd.DataFrame) -> None:
         f"img/grafica_ex2_{config.nom_alumne}_{config.date_time}.png")
 
 
+def exercise_3(data: pd.DataFrame) -> None:
+    """
+    Función que ejecuta todos los elementos del ejercicio 3.
+    :param data: Los datos cargados en el ejercicio 1.
+    """
+    distribution_home, distribution_away = ex3.goals_distribution(data)
+    # Mostramos en consola los primeros 10 registros
+    print("\n\n---- EJERCICIO 3----")
+    print("Distribución goles de equipo local:")
+    print(distribution_home.to_string())
+    print("\n\nDistribución goles de equipo visitante:")
+    print(distribution_away.to_string())
+
+    # Generamos y guardamos el gráfico
+    figure = ex3.plot_goals_distribution(distribution_home, distribution_away)
+    figure.savefig(
+        f"img/grafica_ex3_{config.nom_alumne}_{config.date_time}.png")
+
+
 if __name__ == "__main__":
     args = initialize_arguments()
 
-    exercise_functions = [exercise_1, exercise_2]
+    exercise_functions = [exercise_1, exercise_2, exercise_3]
     # Tomamos los n primeros ejercicios, determinando n en base a la entrada
     # del usuario (si es que se especifica)
     max_index = len(exercise_functions)
