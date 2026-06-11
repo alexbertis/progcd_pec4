@@ -1,3 +1,4 @@
+"""Módulo que implementa las funciones del ejercicio 2"""
 import matplotlib.pyplot as plt
 import pandas as pd
 

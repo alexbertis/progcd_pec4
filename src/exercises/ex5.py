@@ -1,3 +1,4 @@
+"""Módulo que implementa las funciones del ejercicio 5"""
 import pandas as pd
 
 
@@ -8,15 +9,15 @@ def add_points(data: pd.DataFrame) -> pd.DataFrame:
     :return: Un DataFrame con dos nuevas columnas que contienen los puntos
     ganados por cada equipo en cada partido.
     """
+
     def distribute_points(match_result: str):
         if match_result == 'H':
             return 3, 0
-        elif match_result == 'A':
+        if match_result == 'A':
             return 0, 3
-        elif match_result == 'D':
+        if match_result == 'D':
             return 1, 1
-        else:
-            return 0, 0
+        return 0, 0
 
     result = data.copy()
     result["points_home"] = result.apply(

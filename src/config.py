@@ -1,3 +1,4 @@
+"""Módulo que incluye la configuración con el nombre y fecha de ejecución"""
 from datetime import datetime
 
 global nom_alumne
