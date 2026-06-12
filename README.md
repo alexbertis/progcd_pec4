@@ -54,3 +54,19 @@ Una vez ejecutado el comando, en la carpeta `doc` aparecerán los archivos HTML 
 con la información extraída de los docstrings. Todos ellos se pueden abrir y explorar en el navegador.
 
 ## Comprobar los tests
+
+
+## Publicación en GitHub
+El presente repositorio está alojado en GitHub y se puede acceder a él mediante el siguiente enlace:
+
+https://github.com/alexbertis/progcd_pec4
+
+Si se tiene el código fuente de forma local y se quiere publicar a un nuevo repositorio, se deben seguir los siguientes
+pasos:
+1. Asegurarse de tener Git instalado y [configurado para acceder a GitHub](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account)
+2. Asegurarse de que el repositorio está inicializado. Comando: `git init`, y para guardar los cambios `git add .` y 
+`git commit -m "Commit Inicial""`
+3. Crear un nuevo repositorio en GitHub siguiendo [estas instrucciones](https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github#adding-a-local-repository-to-github-using-git)
+4. Como se menciona en el enlace anterior, ejecutar `git remote add origin [URL_COPIADA]`
+5. Subir los cambios efectuados con el comando `git push origin main`. Es posible que sea necesario ejecutar 
+`git branch -M main` de forma previa.
