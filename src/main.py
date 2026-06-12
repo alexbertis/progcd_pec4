@@ -1,6 +1,7 @@
 """
 Módulo principal que ejecuta los ejercicios especificados por el usuario.
 Guarda los gráficos generados en el disco si es preciso.
+Autor: Alejandro Bertinelli Salamero
 """
 import argparse
 from argparse import ArgumentError
