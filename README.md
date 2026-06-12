@@ -53,9 +53,6 @@ La complejidad se debe al funcionamiento de los módulos en Python, ya que "src"
 Una vez ejecutado el comando, en la carpeta `doc` aparecerán los archivos HTML (así como el JS relacionado) generados 
 con la información extraída de los docstrings. Todos ellos se pueden abrir y explorar en el navegador.
 
-## Comprobar los tests
-
-
 ## Publicación en GitHub
 El presente repositorio está alojado en GitHub y se puede acceder a él mediante el siguiente enlace:
 
